@@ -22,7 +22,7 @@ Pick the presets your repository uses (`biome.yml` and `oxc.yml` are alternative
 | --- | --- | --- |
 | `biome.yml` | `packages/lefthook/biome.yml` | `biome-check` (`pnpm biome check --write`, `stage_fixed: true`) |
 | `oxc.yml` | `packages/lefthook/oxc.yml` | `format` (`oxfmt`, priority `1`) then `lint` (`oxlint --fix`, priority `2`), `stage_fixed: true` |
-| `rust.yml` | `packages/lefthook/rust.yml` | `rust-fmt` (`rustfmt` on staged files, `stage_fixed: true`) and `rust-clippy` (`cargo clippy`) |
+| `rust.yml` | `packages/lefthook/rust.yml` | `rust-fmt` (`rustfmt` on staged files with their crate's edition, inherited from the workspace when needed, `stage_fixed: true`) and `rust-clippy` (`cargo clippy` on the crates that own staged files, through each crate's workspace manifest; a staged workspace manifest lints the whole workspace) |
 | `typescript.yml` | `packages/lefthook/typescript.yml` | `typecheck` (runs `pnpm exec tsc --noEmit` for each affected `tsconfig.json`) |
 
 ## Option 1: Extend from `node_modules` (`extends`)

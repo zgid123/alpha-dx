@@ -3,20 +3,63 @@ pre-commit:
     rust-fmt:
       glob: "*.rs"
       run: |
-        root_edition=$(sed -n 's/^edition *= *"\([0-9]*\)".*/\1/p' Cargo.toml 2>/dev/null | head -n 1)
         for file in {staged_files}; do
           dir=$(dirname "$file")
-          edition=""
-          while [ "$dir" != "." ] && [ "$dir" != "/" ]; do
-            if [ -f "$dir/Cargo.toml" ]; then
-              edition=$(sed -n 's/^edition *= *"\([0-9]*\)".*/\1/p' "$dir/Cargo.toml" | head -n 1)
+          manifest=""
+          while true; do
+            if [ -f "$dir/Cargo.toml" ] && grep -q '^\[package\]' "$dir/Cargo.toml"; then
+              manifest="$dir/Cargo.toml"
               break
             fi
+            [ "$dir" = "." ] || [ "$dir" = "/" ] && break
             dir=$(dirname "$dir")
           done
-          rustfmt --edition "${edition:-${root_edition:-2021}}" "$file"
+          edition=""
+          if [ -n "$manifest" ]; then
+            edition=$(sed -n '/^\[package\]/,/^\[/s/^edition *= *"\([0-9]*\)".*/\1/p' "$manifest" | head -n 1)
+            if [ -z "$edition" ]; then
+              workspace=$(cargo locate-project --workspace --manifest-path "$manifest" --message-format plain 2>/dev/null)
+              if [ -n "$workspace" ]; then
+                edition=$(sed -n '/^\[workspace\.package\]/,/^\[/s/^edition *= *"\([0-9]*\)".*/\1/p' "$workspace" | head -n 1)
+              fi
+            fi
+          fi
+          rustfmt --edition "${edition:-2021}" "$file" || exit 1
         done
       stage_fixed: true
     rust-clippy:
       glob: "*.{rs,toml}"
-      run: cargo clippy --workspace --all-targets -- -D warnings
+      run: |
+        targets=""
+        for file in {staged_files}; do
+          if [ "$(basename "$file")" = "Cargo.toml" ] && grep -q '^\[workspace\]' "$file"; then
+            workspace=$(cargo locate-project --workspace --manifest-path "$file" --message-format plain) || exit 1
+            targets="$targets
+        $workspace|--workspace"
+            continue
+          fi
+          dir=$(dirname "$file")
+          manifest=""
+          while true; do
+            if [ -f "$dir/Cargo.toml" ] && grep -q '^\[package\]' "$dir/Cargo.toml"; then
+              manifest="$dir/Cargo.toml"
+              break
+            fi
+            [ "$dir" = "." ] || [ "$dir" = "/" ] && break
+            dir=$(dirname "$dir")
+          done
+          [ -n "$manifest" ] || continue
+          name=$(sed -n '/^\[package\]/,/^\[/s/^name *= *"\(.*\)".*/\1/p' "$manifest" | head -n 1)
+          workspace=$(cargo locate-project --workspace --manifest-path "$manifest" --message-format plain) || exit 1
+          targets="$targets
+        $workspace|-p $name"
+        done
+        printf '%s\n' "$targets" | sed -n 's/|.*//p' | sort -u | while IFS= read -r workspace; do
+          if printf '%s\n' "$targets" | grep -qxF "$workspace|--workspace"; then
+            packages="--workspace"
+          else
+            packages=$(printf '%s\n' "$targets" | grep -F "$workspace|-p " | sed 's/^.*|//' | sort -u | tr '\n' ' ')
+          fi
+          echo "cargo clippy ($workspace): $packages"
+          cargo clippy --manifest-path "$workspace" $packages --all-targets -- -D warnings || exit 1
+        done
