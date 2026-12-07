@@ -1,5 +1,11 @@
 # @alphacifer/biome
 
+## 0.0.13
+
+### Patch Changes
+
+- [#214](https://github.com/zgid123/alpha-dx/pull/214) [`c162282`](https://github.com/zgid123/alpha-dx/commit/c1622820683f1faa92d3b17445a2f2a61027e526) Thanks [@zgid123](https://github.com/zgid123)! - Migrate the shared configuration to Biome 2.6.3, updating the schema URL and replacing the deprecated `rules.recommended` setting with `rules.preset: "recommended"`. Use Biome 2.6.3 with this configuration to avoid schema mismatch and deprecation notices.
+
 ## 0.0.12
 
 ### Patch Changes
