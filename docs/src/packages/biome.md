@@ -5,7 +5,7 @@ Shared [Biome](https://biomejs.dev) configuration for high-performance formattin
 ## Installation
 
 ```sh
-pnpm add -D @biomejs/biome @alphacifer/biome
+pnpm add -D @biomejs/biome@2.6.3 @alphacifer/biome
 ```
 
 ---
@@ -16,7 +16,7 @@ Create a `biome.json` file in the root of your project and extend the preset:
 
 ```json
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.7/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.3/schema.json",
   "extends": [
     "@alphacifer/biome/config"
   ]
