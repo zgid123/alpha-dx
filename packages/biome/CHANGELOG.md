@@ -1,5 +1,11 @@
 # @alphacifer/biome
 
+## 0.0.14
+
+### Patch Changes
+
+- [#215](https://github.com/zgid123/alpha-dx/pull/215) [`24b3ef7`](https://github.com/zgid123/alpha-dx/commit/24b3ef7d0315b0ec6c9af2f2a4a7057354e451a7) Thanks [@zgid123](https://github.com/zgid123)! - Remove the version-pinned schema from the shared configuration to avoid schema-version mismatch warnings in consuming projects. Update the usage example to reference the schema shipped with the project's installed Biome version.
+
 ## 0.0.13
 
 ### Patch Changes
