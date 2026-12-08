@@ -9,18 +9,18 @@ pnpm add -D @biomejs/biome @alphacifer/biome
 # Usage
 
 Create `biome.json` at root folder
- 
+
  ```json
  {
-   "$schema": "https://biomejs.dev/schemas/2.5.7/schema.json",
+   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
    "extends": [
      "@alphacifer/biome/config"
    ]
  }
  ```
- 
+
  # VSCode configuration
- 
+
  ```json
  {
    "js/ts.preferences.importModuleSpecifier": "shortest",
