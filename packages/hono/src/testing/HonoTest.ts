@@ -2,14 +2,15 @@
 import type { Hono } from 'hono';
 import type { ExtractSchema, MergeSchemaPath, Schema } from 'hono/types';
 
-interface IResponse<T> extends Response {
+export interface IResponse<T = any> extends Response {
   jsonData: {
     data: T;
     message: string;
+    [key: string]: any;
   };
 }
 
-interface IOptions {
+export interface IOptions {
   headers?: HeadersInit;
 }
 
@@ -45,7 +46,10 @@ export class HonoTest<
     data?: any,
     options?: IOptions,
   ): Promise<IResponse<TData>> {
-    const pathString = `${path}?${new URLSearchParams(data).toString()}`;
+    const queryString = data ? new URLSearchParams(data).toString() : '';
+    const pathString = queryString
+      ? `${path}?${queryString}`
+      : (path as string);
 
     return this.#request<TData>('GET', pathString, undefined, options);
   }
@@ -72,21 +76,35 @@ export class HonoTest<
     data?: TData,
     options: IOptions = {},
   ): Promise<IResponse<TData>> {
-    const { headers } = options;
+    const { headers, ...restOptions } = options;
+    const mergedHeaders = new Headers(headers);
+
+    if (data !== undefined && !mergedHeaders.has('content-type')) {
+      mergedHeaders.set('content-type', 'application/json');
+    }
 
     const result = await this.#app.request(path, {
+      ...restOptions,
+      body: data !== undefined ? JSON.stringify(data) : undefined,
+      headers: mergedHeaders,
       method,
-      body: data ? JSON.stringify(data) : undefined,
-      headers: {
-        'Content-Type': 'application/json',
-        ...headers,
-      },
-      ...options,
     });
 
-    return {
-      ...result,
-      jsonData: await result.json(),
-    };
+    const contentType = (
+      result.headers.get('content-type') ?? ''
+    ).toLowerCase();
+    let jsonData: IResponse<TData>['jsonData'] | undefined;
+
+    if (contentType.includes('json')) {
+      const rawBody = await result.clone().text();
+
+      if (rawBody) {
+        jsonData = JSON.parse(rawBody) as IResponse<TData>['jsonData'];
+      }
+    }
+
+    return Object.assign(result, {
+      jsonData,
+    }) as IResponse<TData>;
   }
 }
