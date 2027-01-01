@@ -1,5 +1,11 @@
 # @alphacifer/hono
 
+## 0.0.8
+
+### Patch Changes
+
+- [#217](https://github.com/zgid123/alpha-dx/pull/217) [`19d6a4e`](https://github.com/zgid123/alpha-dx/commit/19d6a4ea5e72c6dae74ebf8261b6d22706e631f5) Thanks [@zgid123](https://github.com/zgid123)! - Fix `HonoTest` response handling, header merging, and query string serialization: preserve `Response` getters/methods and unread body streams via `Object.assign` and cloned JSON parsing, preserve custom headers and caller `Content-Type`, omit trailing `?` on `GET` requests without query parameters, handle non-JSON or empty responses safely, and export `IResponse` and `IOptions`.
+
 ## 0.0.7
 
 ### Patch Changes
