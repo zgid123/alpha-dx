@@ -46,7 +46,6 @@ Create `biome.json` at root folder
      "editor.defaultFormatter": "biomejs.biome"
    },
    "editor.codeActionsOnSave": {
-     "source.action.useSortedKeys.biome": "explicit",
      "source.action.useSortedAttributes.biome": "explicit",
      "source.action.useSortedProperties.biome": "explicit",
      "source.organizeImports.biome": "explicit",
