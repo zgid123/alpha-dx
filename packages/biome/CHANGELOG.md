@@ -1,5 +1,11 @@
 # @alphacifer/biome
 
+## 0.0.15
+
+### Patch Changes
+
+- [#219](https://github.com/zgid123/alpha-dx/pull/219) [`0343d86`](https://github.com/zgid123/alpha-dx/commit/0343d8617b75a8f57885ebf55993249a0f9b01a9) Thanks [@zgid123](https://github.com/zgid123)! - Disable automatic JSON property sorting by turning off `json.assist.enabled`, `useSortedKeys`, and `useSortedPackageJson` in the shared Biome configuration, and remove `source.action.useSortedKeys.biome` from the recommended VSCode settings.
+
 ## 0.0.14
 
 ### Patch Changes
