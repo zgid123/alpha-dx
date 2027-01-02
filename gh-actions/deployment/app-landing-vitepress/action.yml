@@ -91,7 +91,7 @@ runs:
       run: COPYFILE_DISABLE=1 tar -cf "$RUNNER_TEMP/artifact.tar" -C "$DIST_PATH" .
 
     - name: Upload site
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: ${{ inputs.artifact-name || format('github-pages-{0}', github.run_attempt) }}
         path: ${{ runner.temp }}/artifact.tar
@@ -134,6 +134,6 @@ runs:
 
     - name: Deploy
       id: deployment
-      uses: actions/deploy-pages@v4
+      uses: actions/deploy-pages@v5
       with:
         artifact_name: ${{ inputs.artifact-name || format('github-pages-{0}', github.run_attempt) }}

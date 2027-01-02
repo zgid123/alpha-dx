@@ -138,7 +138,7 @@ runs:
         Add-Content -Path $env:GITHUB_OUTPUT -Value "version=$resolvedVersion"
 
     - name: Upload artifact
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: ${{ inputs.artifact-name || format('{0}-windows', inputs.app-name) }}
         path: ${{ steps.installer.outputs.installer }}

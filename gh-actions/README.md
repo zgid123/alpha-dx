@@ -27,7 +27,7 @@ Sets up `pnpm` and Node.js with built-in pnpm store caching, then installs works
 ### What It Does
 
 1. Installs `pnpm` using `pnpm/action-setup@v6`.
-2. Installs Node.js `24.22.3` using `actions/setup-node@v6` with `registry-url: 'https://registry.npmjs.org'` and `cache: 'pnpm'`.
+2. Installs Node.js `24.22.3` using `actions/setup-node@v7` with `registry-url: 'https://registry.npmjs.org'` and `cache: 'pnpm'`.
 3. Runs `pnpm install`.
 
 ### Prerequisites
@@ -40,7 +40,7 @@ Sets up `pnpm` and Node.js with built-in pnpm store caching, then installs works
 ```yaml
 steps:
   - name: Checkout
-    uses: actions/checkout@v6
+    uses: actions/checkout@v7
 
   - name: Prepare Node.js and pnpm
     uses: zgid123/alpha-dx/gh-actions/preparation/nodejs@main
@@ -88,7 +88,7 @@ Using `rust-toolchain.toml` and cross-compiling macOS release targets:
 ```yaml
 steps:
   - name: Checkout
-    uses: actions/checkout@v6
+    uses: actions/checkout@v7
 
   - name: Prepare Rust
     uses: zgid123/alpha-dx/gh-actions/preparation/rust@main
@@ -102,7 +102,7 @@ Using an explicit toolchain with lint/format components (for repositories withou
 ```yaml
 steps:
   - name: Checkout
-    uses: actions/checkout@v6
+    uses: actions/checkout@v7
 
   - name: Prepare Rust
     uses: zgid123/alpha-dx/gh-actions/preparation/rust@main
@@ -116,7 +116,7 @@ steps:
 
 ## `deployment/app-landing-vitepress`
 
-Downloads release manifests from Cloudflare R2, builds a VitePress app landing page, packs it with macOS-safe `tar` flags (`COPYFILE_DISABLE=1 tar -cf`), uploads the Pages artifact, and deploys via `actions/deploy-pages@v4`.
+Downloads release manifests from Cloudflare R2, builds a VitePress app landing page, packs it with macOS-safe `tar` flags (`COPYFILE_DISABLE=1 tar -cf`), uploads the Pages artifact, and deploys via `actions/deploy-pages@v5`.
 
 ### What It Does
 
@@ -124,8 +124,8 @@ Downloads release manifests from Cloudflare R2, builds a VitePress app landing p
 2. Creates `$RUNNER_TEMP/releases`, exports its path in the environment variable named by `releases-dir-env`, and fetches `manifests/<platform>.json` from Cloudflare R2 via Wrangler (skipped gracefully when `cloudflare-api-token` is empty).
 3. Builds the VitePress site via `pnpm --filter <website-filter> build`.
 4. Packs `dist-path` into `$RUNNER_TEMP/artifact.tar` (works on both GNU and BSD/macOS `tar`).
-5. Uploads the archive using `actions/upload-artifact@v4` with retention `1` day.
-6. Deploys the uploaded artifact using `actions/deploy-pages@v4` and exposes `page-url`.
+5. Uploads the archive using `actions/upload-artifact@v7` with retention `1` day.
+6. Deploys the uploaded artifact using `actions/deploy-pages@v5` and exposes `page-url`.
 
 ### Prerequisites
 
@@ -168,7 +168,7 @@ jobs:
       url: ${{ steps.website.outputs.page-url }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Deploy app landing page
         id: website
@@ -205,7 +205,7 @@ Prepares Node.js and `pnpm`, then deploys a Cloudflare Workers application via i
 ```yaml
 steps:
   - name: Checkout
-    uses: actions/checkout@v6
+    uses: actions/checkout@v7
 
   - name: Deploy Worker
     uses: zgid123/alpha-dx/gh-actions/deployment/cloudflare-workers-node@main
@@ -285,12 +285,12 @@ Builds a Docker image for a Node.js service, transfers the compressed image arch
 ### What It Does
 
 1. **Build (`step: build` or `all`):**
-   - Sets up Docker Buildx (`docker/setup-buildx-action@v3`) and caches layers (`actions/cache@v4`).
+   - Sets up Docker Buildx (`docker/setup-buildx-action@v4`) and caches layers (`actions/cache@v6`).
    - Writes `NODE_ENV=production` to `<env-dir>/.env` and any `env-vars` entries to `<env-dir>/.env.production.local`.
    - Builds `<image-name>:latest` from `dockerfile` and saves it to `$RUNNER_TEMP/<image-name>.tar.gz`.
-   - When `step: build`, uploads `$RUNNER_TEMP/<image-name>.tar.gz` as an artifact via `actions/upload-artifact@v4`.
+   - When `step: build`, uploads `$RUNNER_TEMP/<image-name>.tar.gz` as an artifact via `actions/upload-artifact@v7`.
 2. **Deploy (`step: deploy` or `all`):**
-   - When `step: deploy`, downloads `<image-name>.tar.gz` into `$RUNNER_TEMP` via `actions/download-artifact@v4`.
+   - When `step: deploy`, downloads `<image-name>.tar.gz` into `$RUNNER_TEMP` via `actions/download-artifact@v8`.
    - Configures SSH for `ec2` using `ec2-host`, `ec2-user`, `ssh-key`, and optional `ssh-key-pub`.
    - Copies the image archive to `~/docker/<image-name>.tar.gz` on EC2, loads the image, restarts `<container-name>`, prunes unused images, and cleans up the archive.
 
@@ -323,7 +323,7 @@ jobs:
     runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Build Server
         uses: zgid123/alpha-dx/gh-actions/deployment/ec2-simple-node@main
@@ -384,7 +384,7 @@ jobs:
     runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Deploy CMS to Vercel
         uses: zgid123/alpha-dx/gh-actions/deployment/vercel-simple-frontend@main
@@ -613,7 +613,7 @@ jobs:
       changes: ${{ steps.filter.outputs.changes }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -636,7 +636,7 @@ jobs:
     if: fromJSON(needs.changes.outputs.changes).api
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: zgid123/alpha-dx/gh-actions/preparation/nodejs@main
       - run: pnpm --filter api test
 
@@ -646,7 +646,7 @@ jobs:
     if: fromJSON(needs.changes.outputs.changes).web
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: zgid123/alpha-dx/gh-actions/preparation/nodejs@main
       - run: pnpm --filter web test
 
@@ -656,7 +656,7 @@ jobs:
     if: fromJSON(needs.changes.outputs.changes).docs
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: zgid123/alpha-dx/gh-actions/preparation/nodejs@main
       - run: pnpm docs:build
 ```
