@@ -23,6 +23,8 @@
             "sortOrder": "natural"
           }
         },
+        "useSortedKeys": "off",
+        "useSortedPackageJson": "off",
         "useSortedProperties": "on"
       }
     },
@@ -62,6 +64,9 @@
     }
   },
   "json": {
+    "assist": {
+      "enabled": false
+    },
     "formatter": {
       "lineWidth": 10
     }

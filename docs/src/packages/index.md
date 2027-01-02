@@ -130,7 +130,7 @@ pnpm add -D @alphacifer/tsconfig typescript
 [![npm version](https://img.shields.io/npm/v/@alphacifer/biome.svg)](https://www.npmjs.com/package/@alphacifer/biome)
 
 Shared [Biome](https://biomejs.dev) configuration for high-performance formatting and linting:
-- Standardized rules for syntax, imports, sorted keys, and code hygiene.
+- Standardized rules for syntax, imports, formatting, and code hygiene.
 
 ```sh
 pnpm add -D @alphacifer/biome @biomejs/biome

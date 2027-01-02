@@ -27,7 +27,7 @@ Create a `biome.json` file in the root of your project and extend the preset:
 
 ## VSCode Settings
 
-To configure the official [Biome VSCode extension](https://marketplace.visualstudio.com/items?itemName=biomejs.biome) with automatic import organization, attribute/key/property sorting, and fix-all on save:
+To configure the official [Biome VSCode extension](https://marketplace.visualstudio.com/items?itemName=biomejs.biome) with automatic import organization, attribute/property sorting, and fix-all on save:
 
 ```json
 // .vscode/settings.json
@@ -55,7 +55,6 @@ To configure the official [Biome VSCode extension](https://marketplace.visualstu
     "editor.defaultFormatter": "biomejs.biome"
   },
   "editor.codeActionsOnSave": {
-    "source.action.useSortedKeys.biome": "explicit",
     "source.action.useSortedAttributes.biome": "explicit",
     "source.action.useSortedProperties.biome": "explicit",
     "source.organizeImports.biome": "explicit",
